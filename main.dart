@@ -94,18 +94,15 @@ class CountriesList extends StatefulWidget {
 class _CountriesListState extends State<CountriesList> {
   final _searchController = TextEditingController();
   
-  // Список стран, которые мы уже нашли и сохранили
   List<Country> _savedCountries = [];
   
   bool _isLoading = false;
   bool _sortByPopulation = false;
 
-  // Метод запроса к API (вызывается по кнопке)
   Future<void> _searchInApi() async {
     final query = _searchController.text.trim();
     if (query.isEmpty) return;
 
-    // Проверяем, нет ли уже такой страны в списке
     bool alreadyExists = _savedCountries.any(
       (c) => c.name.toLowerCase() == query.toLowerCase()
     );
@@ -128,7 +125,7 @@ class _CountriesListState extends State<CountriesList> {
           _showMessage('Страна не найдена');
         }
         _isLoading = false;
-        _searchController.clear(); // Очищаем поле после поиска
+        _searchController.clear();
       });
     } catch (e) {
       setState(() => _isLoading = false);
@@ -142,7 +139,6 @@ class _CountriesListState extends State<CountriesList> {
     );
   }
 
-  // Локальная фильтрация сохраненного списка (если пользователь начнет вводить текст, не нажимая "Найти")
   List<Country> get _visibleCountries {
     final search = _searchController.text.toLowerCase();
     final list = _savedCountries.where((c) => c.name.toLowerCase().contains(search)).toList();
@@ -182,13 +178,13 @@ class _CountriesListState extends State<CountriesList> {
                       prefixIcon: Icon(Icons.search),
                       border: OutlineInputBorder(),
                     ),
-                    onSubmitted: (_) => _searchInApi(), // Поиск по Enter
-                    onChanged: (_) => setState(() {}), // Локальная фильтрация при вводе
+                    onSubmitted: (_) => _searchInApi(),
+                    onChanged: (_) => setState(() {})
                   ),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
-                  onPressed: _searchInApi, // Поиск по кнопке
+                  onPressed: _searchInApi,
                   child: const Text('Найти'),
                 ),
               ],
